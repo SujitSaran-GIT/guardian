@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  guardian:
+    image: guardian-auth:latest
+    container_name: guardian
+    ports:
+      - "6061:6061"
+    volumes:
+      - ./geoip:/geoip:ro
+    environment:
+      GEOIP_DATABASE_PATH: /geoip/GeoLite2-City.mmdb
+    
+  
